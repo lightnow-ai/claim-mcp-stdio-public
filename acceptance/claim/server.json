@@ -1,6 +1,6 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.lightnow-ai/claim-mcp-stdio-public-claim",
+  "name": "io.github.lightnow-ai/claim-mcp-stdio-public-9d08a7aa43b3362ef484e097632e3216-claim",
   "title": "LightNow public stdio claim fixture",
   "description": "Minimal public stdio MCP server for the claim publisher acceptance journey.",
   "version": "0.1.1",
