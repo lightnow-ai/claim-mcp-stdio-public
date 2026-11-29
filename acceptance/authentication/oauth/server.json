@@ -1,0 +1,49 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.lightnow-ai/claim-mcp-stdio-auth-oauth",
+  "title": "LightNow STDIO oauth startup acceptance",
+  "description": "First-party STDIO startup authentication acceptance fixture; unchanged identify tool.",
+  "version": "0.1.2",
+  "repository": {
+    "url": "https://github.com/lightnow-ai/claim-mcp-stdio",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "oci",
+      "registryBaseUrl": "https://harbor.apitree.net",
+      "identifier": "harbor.apitree.net/lightnow-ai/claim-mcp-stdio@sha256:6040d5cb8d6dcad64be48d954533c7d36a51e5c3dd4480bb1d27a93e0daaf41f",
+      "version": "0.1.2",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "CLAIM_OAUTH_TOKEN",
+          "description": "Required OAuth access token for startup access to the upstream acceptance service; the setup declaration leaves its OAuth version unspecified.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ],
+      "packageArguments": [
+        {
+          "type": "named",
+          "name": "--auth-mode",
+          "value": "oauth",
+          "isRequired": true,
+          "isSecret": false
+        },
+        {
+          "type": "named",
+          "name": "--provider-config",
+          "value": "/app/auth-provider.json",
+          "isRequired": true,
+          "isSecret": false,
+          "format": "filepath",
+          "description": "Server-owned public verification configuration shipped read-only in this immutable OCI image."
+        }
+      ]
+    }
+  ],
+  "visibility": "private"
+}

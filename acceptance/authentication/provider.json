@@ -1,0 +1,21 @@
+{
+  "issuer": "http://127.0.0.1:8026/realms/claim-authentication",
+  "audience": "claim-mcp-authentication",
+  "jwks": {
+    "keys": [
+      {
+        "kid": "tc2nxXp6X0Kch0WKxAaAVEcuZr8QmoQDqpGynqBtqtw",
+        "kty": "RSA",
+        "alg": "RS256",
+        "use": "sig",
+        "n": "qk-UAXi9NufVvT0ghfNnVcX8HXN8z47fI0b1DbrzL9pSbQinuXHN6-pyIiQcw9Y4CZ8AongEoJ52aw_wFb4sJndDDoA3cC-2YyXjmtBZbeXPQNT8kTIXbbdYiVCjubdUoHQbWrXZD6IlkJR9YhgFhEhmB_jxMW4QzxmlhTk9NsLIGJj6aETqulWnNM4ZCFPxqbGhTRxeY8NX6Lg2xVZ9xFb1hG-ZJiQCj9zxrQZv1kHGRymU4TTqNRdiibkegXdLQYlG0oGLrhO6KyvsnUZ3jdQU4FrHDVorreUz5f1wG1c98KNq0pJXeR6UiY-V-4S099QUvVeXCg-VM_LffpjzLQ",
+        "e": "AQAB"
+      }
+    ]
+  },
+  "opaque_sha256": {
+    "api-key": "4b4e04157760e69105234d8660b4dbc6dd4e1907a865fcc38f281ad3b2d8197a",
+    "pat": "c2916f2e74dbe5ec7db67e0db7f496cd7a74fada0e106c254c64df599697b32f",
+    "generic": "3711f23ae718ef088a1b78c33553e8f4ddc71d84fc35353ebce5a12829c80474"
+  }
+}

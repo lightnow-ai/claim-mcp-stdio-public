@@ -3,7 +3,7 @@
   "name": "io.github.lightnow-ai/claim-mcp-stdio-admin-auth-oidc",
   "title": "LightNow Admin STDIO auth acceptance: oidc",
   "description": "Operator-owned local STDIO startup authentication fixture exposing identify.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "repository": {
     "url": "https://github.com/lightnow-ai/claim-mcp-stdio",
     "source": "github",
@@ -13,8 +13,8 @@
     {
       "registryType": "oci",
       "registryBaseUrl": "https://harbor.apitree.net",
-      "identifier": "harbor.apitree.net/lightnow-ai/claim-mcp-stdio@sha256:bb53c78c4424b26eb0456841604e1c14577003769448d02f2a8aae3dc47b61d1",
-      "version": "0.1.1",
+      "identifier": "harbor.apitree.net/lightnow-ai/claim-mcp-stdio@sha256:6040d5cb8d6dcad64be48d954533c7d36a51e5c3dd4480bb1d27a93e0daaf41f",
+      "version": "0.1.2",
       "transport": {
         "type": "stdio"
       },

@@ -1,56 +1,44 @@
-# Public metadata for local Admin STDIO authentication intake
+# Local Admin STDIO authentication intake
 
-Verified definition source: **2026-11-16**. These six secret-free `server.json`
-files are byte-identical copies from the private implementation repository
-[`lightnow-ai/claim-mcp-stdio`](https://github.com/lightnow-ai/claim-mcp-stdio),
-commit `c2f3015a24998ef36275bcfb160f162a45b98467`, at the same subfolder paths.
-Only public start definitions are mirrored; no private implementation, history,
-credentials or captured scan results are copied.
+Current definition source: **2026-11-29**. These six definitions use the normal
+Admin repository intake to create separate SYSTEM catalog identities under
+`io.github.lightnow-ai/claim-mcp-stdio-admin-auth-*`. They preserve the publisher
+fixtures under `acceptance/authentication/` and contain no scan results or
+credentials.
 
-The manifests retain the actual private `repository.url` and
-`repository.subfolder`. This public repository supplies the metadata intake
-source, which the normal SYSTEM import records separately. The public
-repository's own anonymous `identify` server is unchanged.
+Each version is `0.1.2` and uses the exact image published by
+[Jenkins PR-3 build 9](https://jenkins.apitree.net/job/lightnow-ai/job/claim-mcp-stdio/job/PR-3/9/)
+from source `d0a4640`:
+`harbor.apitree.net/lightnow-ai/claim-mcp-stdio@sha256:6040d5cb8d6dcad64be48d954533c7d36a51e5c3dd4480bb1d27a93e0daaf41f`.
+The image contains both native amd64 and arm64 variants.
 
-All definitions select version `0.1.1` and the genuine amd64/arm64 image from
-[Jenkins PR-3 build 3](https://jenkins.apitree.net/job/lightnow-ai/job/claim-mcp-stdio/job/PR-3/3/),
-source `4abacff4952f65acfcc5f9992fd0d4fb5851c499`:
-`harbor.apitree.net/lightnow-ai/claim-mcp-stdio@sha256:bb53c78c4424b26eb0456841604e1c14577003769448d02f2a8aae3dc47b61d1`.
-The image owns `/app/auth-provider.json` as root:root 0444. Save only the
-selected credential environment input through ordinary Admin Version Operations;
-no client `runtimeFiles` are needed. Then use its separate manual scan control.
-
-Use the reviewed public commit SHA as `<ref>` in normal Admin repository intake:
+Import the selected reviewed commit through the normal repository intake:
 
 ```text
-https://github.com/lightnow-ai/claim-mcp-stdio-public/tree/<ref>/acceptance/admin-authentication/api-key
-https://github.com/lightnow-ai/claim-mcp-stdio-public/tree/<ref>/acceptance/admin-authentication/pat
-https://github.com/lightnow-ai/claim-mcp-stdio-public/tree/<ref>/acceptance/admin-authentication/generic
-https://github.com/lightnow-ai/claim-mcp-stdio-public/tree/<ref>/acceptance/admin-authentication/oauth
-https://github.com/lightnow-ai/claim-mcp-stdio-public/tree/<ref>/acceptance/admin-authentication/oauth2
-https://github.com/lightnow-ai/claim-mcp-stdio-public/tree/<ref>/acceptance/admin-authentication/oidc
+https://github.com/lightnow-ai/claim-mcp-stdio/tree/<ref>/acceptance/admin-authentication/api-key
+https://github.com/lightnow-ai/claim-mcp-stdio/tree/<ref>/acceptance/admin-authentication/pat
+https://github.com/lightnow-ai/claim-mcp-stdio/tree/<ref>/acceptance/admin-authentication/generic
+https://github.com/lightnow-ai/claim-mcp-stdio/tree/<ref>/acceptance/admin-authentication/oauth
+https://github.com/lightnow-ai/claim-mcp-stdio/tree/<ref>/acceptance/admin-authentication/oauth2
+https://github.com/lightnow-ai/claim-mcp-stdio/tree/<ref>/acceptance/admin-authentication/oidc
 ```
 
-These definitions preload no credentials, capabilities, authentication results
-or admission exceptions. The private fixture's direct protocol checks retain all
-four complete SDK result objects, including their outer result fields, with hash
+Use the normal Operator session and Version Operations to save the selected
+credential environment variable, then manually trigger the scan. No
+`runtimeFiles` are needed: `/app/auth-provider.json` is server-owned and
+root:root 0444 in the immutable image. See the
+[public verifier provenance](../authentication/README.md) for its isolated local
+issuer, audience, independent credential digests and public signing key.
+
+The full **SDK result envelopes** of the four list methods match baseline source
+`a895294` and all six authenticated profiles in direct offline protocol checks;
+sorted compact JSON SHA-256:
 `04b8700c95fd7967f94de07cead506d363858bbbe8b27a58bf09718369571119`.
-Applying the existing Probe/Orchestrator serializers yields the complete
-event/storage list hash
+The complete **event/database list arrays**, using the unchanged Probe and
+Orchestrator serializers, have a separate SHA-256:
 `8ceb68b9ef2e7dd02e7c27c4a4fdde5fee2ed4d5e01bd2582a7ff9469fb4713d`.
-Both comparisons preserve all item fields under the existing contracts. These
-checks do not establish completed Admin configuration, storage or UI acceptance;
-those native journeys must be verified separately.
-
-## Definition integrity
-
-SHA-256 of each `server.json`, identical to the private source commit above:
-
-| Profile | SHA-256 |
-| --- | --- |
-| `api-key` | `7237b7622c1e3f99161b7b0083fb9ccab86aa1f05e8366d7560c6a7a04551c84` |
-| `pat` | `e3da8349046784901c4293ceb2e0bd8cab2405a91067dfa3ef6a9300c222af80` |
-| `generic` | `2ae887c925565fd3330b700389a381177259e10ca52af4e9bba7d7f4b6670283` |
-| `oauth` | `401b5475e6d59d2f031d0db960f549d54610e920698b56b3beb07cbba595a18e` |
-| `oauth2` | `922daedbaaae17bb99a669b1cb8070057b97be8cf932757d0eb7133e16c36397` |
-| `oidc` | `e41782bea430926047b45fd68b666e1303bdd6dfded5783f524a0643d521de2c` |
+That form matches the stored native Publisher API-key scan on 2026-11-16; see the
+[precise comparison and scan source](../authentication/README.md#launch-contract-and-verification).
+Native Admin configuration, stored scan results and visible badges must still be
+verified separately after intake. No publication, ownership, isolation or
+authentication-policy exception is encoded in these manifests.
